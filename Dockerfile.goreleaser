@@ -1,0 +1,7 @@
+# Used by GoReleaser (dockers_v2): the binary is already built and placed in
+# the build context under <os>/<arch>/. Not meant for a plain `docker build`.
+FROM gcr.io/distroless/static-debian12:nonroot
+ARG TARGETPLATFORM
+COPY ${TARGETPLATFORM}/backstage-validator /usr/local/bin/backstage-validator
+WORKDIR /work
+ENTRYPOINT ["/usr/local/bin/backstage-validator"]
